@@ -109,8 +109,16 @@ const broadcastRoll = async (roll) => {
 
 OBR.onReady(async () => {
   console.log("owl20-owlbear: OBR Ready")
-  for (const roll of loadHistory()) {
+  const history = loadHistory();
+  for (const roll of history) {
     await renderRoll(roll, false);
+  }
+  if (history.length) {
+    // after reload: move the connection info panel below the restored history
+    document.querySelector("#rolls-list").appendChild(document.querySelector("#owl20-info"));
+    window.scrollTo(0, document.body.scrollHeight);
+    // the panel separates old and new rolls, so repeat the character header on the next roll
+    prevChar = "prev";
   }
   OBR.broadcast.onMessage("owl20.roll", (event) => {
       renderRoll(event.data); 
