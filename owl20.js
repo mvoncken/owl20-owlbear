@@ -1,6 +1,6 @@
 import OBR from "@owlbear-rodeo/sdk";
 import he from 'he';
-import { handleInitiative, broadcastHP, checkBrokenSettings } from "./owl20-extras";
+import { broadcastHP, checkBrokenSettings } from "./owl20-extras";
 import DOMPurify from 'dompurify';
 import { themeManager } from "./theme";
 import { collapseBrRuns } from "./statblock";
@@ -146,7 +146,6 @@ addEventListener("message", (event) => {
   switch(event.data.type) {
     case 'Beyond20_Roll':
       broadcastRoll(event.data.data);
-      handleInitiative(event.data.data);
       break;
     case 'Beyond20_UpdateHP':
       broadcastHP(event.data.data);
@@ -178,7 +177,6 @@ function addBeyond20EventListener(name, callback) {
 
 addBeyond20EventListener("RenderedRoll", (request) => {
       broadcastRoll(request);
-      handleInitiative(request);
 })
 // debug
 window.OBR = OBR
