@@ -1,0 +1,96 @@
+{
+  "action": "rendered-roll",
+  "rendered": "fallback",
+  "request": {
+    "action": "roll",
+    "character": {
+      "name": "Imp",
+      "source": "D&D Beyond",
+      "avatar": "https://www.dndbeyond.com/avatars/thumbnails/43939/643/1000/1000/638607427690376961.png",
+      "type": "Monster",
+      "id": "Imp",
+      "ac": "13",
+      "hp": "21",
+      "hp-formula": "6d4 + 6",
+      "max-hp": 0,
+      "temp-hp": 0,
+      "speed": "20 ft., Fly 40 ft.",
+      "abilities": [
+        ["Strength", "STR", "6", "−2"],
+        ["Dexterity", "DEX", "17", "+3"],
+        ["Constitution", "CON", "13", "+1"],
+        ["Intelligence", "INT", "11", "+0"],
+        ["Wisdom", "WIS", "12", "+1"],
+        ["Charisma", "CHA", "14", "+2"]
+      ],
+      "actions": ["Magic Resistance", "Sting", "Invisibility", "Shape-Shift"],
+      "saves": {"STR": "−2", "DEX": "+3", "CON": "+1", "INT": "+0", "WIS": "+1", "CHA": "+2"},
+      "skills": {"Deception": "+4", "Insight": "+3", "Stealth": "+5"},
+      "cr": null
+    },
+    "type": "attack",
+    "roll": "1d20+5",
+    "advantage": 0,
+    "whisper": 3,
+    "name": "Sting",
+    "preview": "https://www.dndbeyond.com/avatars/thumbnails/43939/643/1000/1000/638607427690376961.png",
+    "attack-source": "monster-action",
+    "description": "Sting. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage plus 7 (2d6) Poison damage.",
+    "rollAttack": true,
+    "rollDamage": true,
+    "to-hit": "+5",
+    "attack-type": "Melee",
+    "reach": "5 ft",
+    "damages": ["1d6 + 3", "2d6"],
+    "damage-types": ["Piercing", "Poison"],
+    "critical-damages": ["1d6", "2d6"],
+    "critical-damage-types": ["Piercing", "Poison"]
+  },
+  "title": "???",
+  "character": "???",
+  "whisper": 3,
+  "play_sound": true,
+  "source": null,
+  "attributes": {},
+  "description": null,
+  "attack_rolls": [
+    {
+      "formula": "1d20 + 5",
+      "parts": [{"total": 4, "formula": "1d20", "rolls": [{"roll": 4}], "amount": 1, "faces": 20, "modifiers": ""}, "+", 5],
+      "fail-limit": null, "critical-limit": 20, "critical-failure": false, "critical-success": false,
+      "discarded": false, "type": "to-hit", "total": 9
+    }
+  ],
+  "roll_info": [],
+  "damage_rolls": [
+    [
+      "Piercing Damage",
+      {
+        "formula": "1d6 + 3",
+        "parts": [{"total": 2, "formula": "1d6", "rolls": [{"roll": 2}], "amount": 1, "faces": 6, "modifiers": ""}, "+", 3],
+        "fail-limit": null, "critical-limit": null, "critical-failure": false, "critical-success": false,
+        "discarded": false, "type": "damage", "total": 5
+      },
+      1
+    ],
+    [
+      "Poison Damage",
+      {
+        "formula": "2d6",
+        "parts": [{"total": 5, "formula": "2d6", "rolls": [{"roll": 3}, {"roll": 2}], "amount": 2, "faces": 6, "modifiers": ""}],
+        "fail-limit": null, "critical-limit": null, "critical-failure": false, "critical-success": false,
+        "discarded": false, "type": "damage", "total": 5
+      },
+      4
+    ]
+  ],
+  "total_damages": {
+    "Damage": {
+      "formula": "5 + 5",
+      "parts": [5, "+", 5],
+      "fail-limit": null, "critical-limit": null, "critical-failure": false, "critical-success": false,
+      "discarded": false, "type": "damage", "total": 10
+    }
+  },
+  "open": false
+}

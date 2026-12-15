@@ -1,6 +1,7 @@
 // Run with: npm test  (node's built-in test runner, no extra dependencies)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { WhisperType, isGmOnly, hidesNames, stripHiddenNames } from './whisper.js';
 
 test('only real whispers are GM-only', () => {
@@ -60,6 +61,23 @@ test('hidden-name rolls lose the original request before broadcast', () => {
   for (const secret of ['Adult White Dragon', 'Chilling Rend', 'adult-white-dragon', 'dragon.png']) {
     assert.ok(!json.includes(secret), `broadcast leaks ${secret}`);
   }
+});
+
+// Real Beyond20 payload: Imp "Sting" attack with "Hide monster and attack name",
+// received via the owl20-chrome-plugin (rendered-roll, fallback render).
+// owl20's own playerName/playerColor are left out.
+const impRoll = () => JSON.parse(readFileSync(new URL('./fragments/imp-hide-names-roll.json', import.meta.url), 'utf8'));
+
+test('real Imp roll: public, and no monster or attack name left', () => {
+  const roll = impRoll();
+  assert.equal(isGmOnly(roll.whisper), false);
+  assert.ok(JSON.stringify(roll).includes('"Imp"'), 'fixture should contain the real name');
+  const json = JSON.stringify(stripHiddenNames(roll));
+  for (const secret of ['Imp', 'Sting', 'Magic Resistance', '638607427690376961.png', 'Melee Attack Roll']) {
+    assert.ok(!json.includes(secret), `broadcast leaks ${secret}`);
+  }
+  // the dice survive
+  assert.equal(stripHiddenNames(roll).attack_rolls[0].total, 9);
 });
 
 test('other rolls are left untouched', () => {
