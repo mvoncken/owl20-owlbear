@@ -23,3 +23,5 @@
 * Connection info panel is shown below the restored roll history after a reload.
 ## 1.53 2026-11-09
 * Removed writing initiative to the official tracker: every roll overwrote it, and advantage/disadvantage was ignored.
+## 1.54 2026-12-15
+* Beyond20 "Hide monster and attack name" rolls are shown to all players instead of whispered to the GM, without leaking the monster's name or link.

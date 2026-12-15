@@ -1,4 +1,5 @@
 import OBR from "@owlbear-rodeo/sdk";
+import { isGmOnly } from "./whisper";
 /*
 Things thar are not core functionality but are nice to have.
 */
@@ -21,9 +22,9 @@ export const checkBrokenSettings = (settings) => {
     });
   }
 
-  // Whispered rolls are not dispatched to VTTs via the DOM API, so they will
-  // never reach owl20 / the Owlbear extension.
-  if (settings['whisper-type'] !== undefined && settings['whisper-type'] !== '0' && settings['whisper-type'] !== 0) {
+  // Whispered rolls are shown to the GM (and the roller) only, marked with ⓦ.
+  // "Hide monster and attack name" (3) is a public roll, so no warning for it.
+  if (isGmOnly(settings['whisper-type'])) {
     warnings.push({
       id: 'whisper-rolls',
       message:

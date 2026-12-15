@@ -4,6 +4,7 @@ import { broadcastHP, checkBrokenSettings } from "./owl20-extras";
 import DOMPurify from 'dompurify';
 import { themeManager } from "./theme";
 import { collapseBrRuns } from "./statblock";
+import { isGmOnly, stripHiddenNames } from "./whisper";
 import "./style.css";
 
 console.log("owl20-owlbear:version:", __VERSION__)
@@ -50,7 +51,9 @@ const saveToHistory = (roll) => {
 
 let prevChar = "prev"
 const renderRoll = async (roll, persist = true) =>{
-    if (roll.whisper) {
+    // roll.whisper is a Beyond20 mode, not a flag: see whisper.js
+    const gmOnly = isGmOnly(roll.whisper);
+    if (gmOnly) {
       const playerName = await OBR.player.getName();
       const role = await OBR.player.getRole();
       // show if DM or same player, otherwise return
@@ -66,7 +69,10 @@ const renderRoll = async (roll, persist = true) =>{
     // isFirst: only show the character/player header if it changes.
     const isFirst = (char !== prevChar);   
     if (isFirst) {
-      html = `<h3 class="player"><span title="${he.encode(roll.playerName)}" class=playerBubble style="background-color:${roll.playerColor}"></span><a href="${charUrl}" target="_blank" rel="noopener noreferrer">${roll.whisper ? 'ⓦ ' : ''}${he.encode(roll.character)}</a></h3>`
+      const name = `${gmOnly ? 'ⓦ ' : ''}${he.encode(roll.character)}`;
+      // no url for hidden-name rolls (stripped in broadcastRoll), so no link
+      const title = charUrl ? `<a href="${he.encode(charUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
+      html = `<h3 class="player"><span title="${he.encode(roll.playerName)}" class=playerBubble style="background-color:${roll.playerColor}"></span>${title}</h3>`
     }
     html += roll.html;
     const element = document.querySelector("#rolls-list");
@@ -80,6 +86,9 @@ const renderRoll = async (roll, persist = true) =>{
 }
 
 const broadcastRoll = async (roll) => {
+    // "Hide monster and attack name": the roll is public, but roll.request still
+    // holds the real names, so drop it before it reaches the players.
+    roll = stripHiddenNames(roll);
     // debug: in the popover console, copy(owl20LastRawHtml) gives a fragment for statblock.js
     window.owl20LastRawHtml = roll.html;
     roll.html = collapseBrRuns(roll.html);
@@ -101,7 +110,7 @@ const broadcastRoll = async (roll) => {
     OBR.broadcast.sendMessage("com.friendlymimic.mimic-chat/html", {
       origin: "com.friendlymimic.owl20",
       title: roll.character,
-      gmOnly: !!roll.whisper,
+      gmOnly: isGmOnly(roll.whisper),
       html: roll.html,
     }, {destination:"ALL"});
 }
