@@ -1,16 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>owl20</title>
-  </head>
-  <body>
-      <h1>Owl20 Welcome page</h1>
-      <p>See <a href="https://uberdragon.github.io/owl20/"> Owl20 - Browser extension for help</a></p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owl20</title>
+  <meta name="description" content="Roll from your D&amp;D Beyond character sheet and see the result in Owlbear Rodeo." />
+  <link rel="icon" href="/owl20-128.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --surface: #16213e;
+      --border: #0f3460;
+      --accent: #7c5cbf;
+      --accent-light: #a07de0;
+      --text: #e0e0e0;
+      --text-muted: #888;
+      --text-dim: #555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .page { max-width: 680px; width: 100%; text-align: center; }
+    .logo { width: 88px; height: 88px; margin-bottom: 1rem; }
+    h1 { font-size: 2rem; color: var(--accent-light); margin-bottom: .25rem; }
+    .tagline { color: var(--text-muted); margin-bottom: .25rem; }
+    .by { color: var(--text-dim); font-size: .9rem; margin-bottom: 2rem; }
+    .store {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: .6rem 1.1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .store:hover { background: var(--accent-light); }
+    .install-label { font-size: .85rem; color: var(--text-muted); margin-bottom: .5rem; }
+    .install {
+      display: flex;
+      gap: .5rem;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: .5rem .5rem .5rem 1rem;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+    .install code {
+      flex: 1;
+      font-family: monospace;
+      font-size: .95rem;
+      color: var(--accent-light);
+      text-align: left;
+      word-break: break-all;
+    }
+    .install button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .4rem .8rem;
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .install button:hover { border-color: var(--accent-light); }
+    .doc { text-align: left; margin: 0 auto 2rem; }
+    .doc h2 { font-size: 1rem; color: var(--accent-light); margin-bottom: .5rem; }
+    .doc p { margin-bottom: .5rem; }
+    .doc ol, .doc ul { margin: 0 0 .5rem; padding-left: 1.25rem; }
+    .doc li { padding: .15rem 0; }
+    .setup { margin-bottom: 1rem; }
+    .links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    a { color: var(--accent-light); }
+    .footer { margin-top: 3rem; color: var(--text-dim); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="/owl20-128.png" alt="" />
+  <h1>Owl20</h1>
+  <p class="tagline">Roll from your D&amp;D Beyond character sheet, see it in <a href="https://www.owlbear.rodeo">Owlbear Rodeo</a></p>
+  <p class="by">by DM Sparks &amp; DM Uberdragon</p>
 
+  <a class="store" href="https://extensions.owlbear.rodeo/owl20">Get it in the Owlbear Rodeo store</a>
+  <p class="install-label">Or add it by hand: Owlbear Rodeo → Extensions → Add custom extension</p>
+  <div class="install">
+    <code id="manifest-url">https://owl20.friendlymimic.com/manifest.json</code>
+    <button type="button" id="copy">Copy</button>
+  </div>
 
-    <script src="https://ext.friendlymimic.com/scripts/obr.js?extid=Owl20"></script>
-  </body>
+  <section class="doc">
+    <h2>Latest changes</h2>
+    <ul>
+      <li><strong>1.54</strong> (2026-12-15): Beyond20 "Hide monster and attack name" rolls are shown to all players instead of whispered to the GM, without leaking the monster's name or link.</li>
+      <li><strong>1.53</strong> (2026-11-09): Removed writing initiative to the official tracker: every roll overwrote it, and advantage/disadvantage was ignored.</li>
+      <li><strong>1.51</strong> (2026-11-08): Connection info panel is shown below the restored roll history after a reload.</li>
+    </ul>
+    <p><a href="https://github.com/mvoncken/owl20-owlbear/blob/main/CHANGELOG.md">Full changelog</a></p>
+  </section>
+
+  <p class="setup">Setup and help: see <a href="https://owl20.uberdragon.org/">Uberdragon's Owl20 guide</a>.</p>
+
+  <p class="footer">Support: message @vonck7 on the <a href="https://discord.gg/u5RYMkV98s">Owlbear Rodeo Discord</a><br />Owl20 · a friendlymimic extension</p>
+</main>
+<script>
+  const url = location.origin + '/manifest.json'
+  document.getElementById('manifest-url').textContent = url
+  const btn = document.getElementById('copy')
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      btn.textContent = 'Copied!'
+    } catch {
+      btn.textContent = 'Copy failed'
+    }
+    setTimeout(() => { btn.textContent = 'Copy' }, 1500)
+  })
+</script>
+<script src="https://ext.friendlymimic.com/scripts/obr.js?extid=Owl20"></script>
+</body>
 </html>
