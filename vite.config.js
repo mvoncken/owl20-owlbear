@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import * as child from "child_process";
 import generateFile from 'vite-plugin-generate-file'
 import manifest from "./manifest";
+import { latestChangesPlugin } from './latest-changes.js'
 
 // version should be atomic, derived from the commit hash,
 const version = `1.${child.execSync('git rev-list --count HEAD')}.${child.execSync('git rev-parse --short HEAD')}`.replaceAll('\n','');
@@ -25,6 +26,7 @@ export default defineConfig({
   },
   // write version to manifest
    plugins: [
+    latestChangesPlugin(resolve(__dirname, 'CHANGELOG.md')),
     generateFile([{
       type: 'json',
       output: './manifest.json',
