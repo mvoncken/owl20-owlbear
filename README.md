@@ -11,7 +11,7 @@ No need for frameworks with less than 200 lines of code (owl20.js).
 
 ## Users
 
-Follow the instructions at  [https://uberdragon.github.io/owl20/]
+Follow the player setup at [https://owl20.uberdragon.org/player-setup.html]
 
 ## DM
 

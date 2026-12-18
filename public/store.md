@@ -22,5 +22,5 @@ Owl20 connects DnDBeyond.com with Owlbear Rodeo VTT by capturing roll data from 
 
 ## Configuration instructions:
 
-[Player setup](https://owl20.uberdragon.org/#player)
+[Player setup](https://owl20.uberdragon.org/player-setup.html)
 
