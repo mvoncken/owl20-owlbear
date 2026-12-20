@@ -32,6 +32,19 @@ export const checkBrokenSettings = (settings) => {
       });
   }
 
+  // Without Quick Rolls only Beyond20's own roll icons roll; clicking the
+  // hit/damage area of a spell, weapon or skill goes to D&D Beyond's roller
+  // and never reaches owl20. Missing key = older Beyond20, no warning.
+  if (settings['quick-rolls'] === false) {
+    warnings.push({
+      id: 'quick-rolls',
+      message:
+        'ℹ️ Beyond20 "Add Quick Rolls areas to main page" is disabled. Clicks on the' +
+        ' attack/damage areas of spells, weapons and skills won\'t reach Owlbear Rodeo,' +
+        ' only the Beyond20 roll icons do.'
+    });
+  }
+
   // When Discord integration is active Beyond20 may redirect output away
   // from the page, bypassing the DOM events that owl20 listens to.
   if (Array.isArray(settings['discord-channels']) && settings['discord-channels'].some(c => c.active === true)) {

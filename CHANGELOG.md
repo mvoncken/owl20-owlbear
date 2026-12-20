@@ -25,3 +25,5 @@
 * Removed writing initiative to the official tracker: every roll overwrote it, and advantage/disadvantage was ignored.
 ## 1.54 2026-12-15
 * Beyond20 "Hide monster and attack name" rolls are shown to all players instead of whispered to the GM, without leaking the monster's name or link.
+## 1.60 2026-12-20
+* Warn when Beyond20 "Add Quick Rolls areas to main page" is disabled: clicks outside the Beyond20 roll icons don't reach Owlbear.
